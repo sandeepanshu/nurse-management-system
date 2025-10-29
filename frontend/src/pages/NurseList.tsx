@@ -105,10 +105,15 @@ const NurseList = () => {
   };
 
   const columns = [
-    { title: "Id", dataIndex: "id", sorter: (a: any, b: any) => a.id - b.id },
+    {
+      title: "Id",
+      dataIndex: "id",
+      sorter: (a: any, b: any) => a.id - b.id,
+    },
     {
       title: "Name",
       dataIndex: "name",
+      sorter: (a: any, b: any) => a.name?.localeCompare(b.name),
       render: (_: any, record: any, index: number) => {
         if (index === filteredData.length) {
           return (
@@ -125,6 +130,8 @@ const NurseList = () => {
     {
       title: "License Number",
       dataIndex: "license_number",
+      sorter: (a: any, b: any) =>
+        a.license_number?.localeCompare(b.license_number),
       render: (_: any, record: any, index: number) => {
         if (index === filteredData.length) {
           return (
@@ -143,6 +150,8 @@ const NurseList = () => {
     {
       title: "Date of Birth",
       dataIndex: "dob",
+      sorter: (a: any, b: any) =>
+        new Date(a.dob).getTime() - new Date(b.dob).getTime(),
       render: (_: any, record: any, index: number) => {
         if (index === filteredData.length) {
           return (
@@ -159,6 +168,7 @@ const NurseList = () => {
     {
       title: "Age",
       dataIndex: "age",
+      sorter: (a: any, b: any) => a.age - b.age,
       render: (_: any, record: any, index: number) => {
         if (index === filteredData.length) {
           return (
