@@ -120,7 +120,8 @@ const NurseList = () => {
             <Input
               value={newRow.name}
               onChange={(e) => setNewRow({ ...newRow, name: e.target.value })}
-              placeholder="Enter Name"
+              variant="borderless"
+              style={{ background: "transparent" }}
             />
           );
         }
@@ -140,7 +141,8 @@ const NurseList = () => {
               onChange={(e) =>
                 setNewRow({ ...newRow, license_number: e.target.value })
               }
-              placeholder="Enter License"
+              variant="borderless"
+              style={{ background: "transparent" }}
             />
           );
         }
@@ -156,9 +158,10 @@ const NurseList = () => {
         if (index === filteredData.length) {
           return (
             <Input
-              type="date"
               value={newRow.dob}
               onChange={(e) => setNewRow({ ...newRow, dob: e.target.value })}
+              variant="borderless"
+              style={{ background: "transparent" }}
             />
           );
         }
@@ -173,10 +176,10 @@ const NurseList = () => {
         if (index === filteredData.length) {
           return (
             <Input
-              type="number"
               value={newRow.age}
               onChange={(e) => setNewRow({ ...newRow, age: e.target.value })}
-              placeholder="Enter Age"
+              variant="borderless"
+              style={{ background: "transparent" }}
             />
           );
         }
